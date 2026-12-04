@@ -28,7 +28,7 @@ exports.getAllUsersByAdministradorId = async (req, res, next) => {
         const administrador_id = req.user.id;
         const { email } = req.query;
         const users = await userService.getAllUsersByAdministradorId(administrador_id, email);
-        res.json(users);
+        res.json({users});
     } catch (error) {
         res.status(404).json({ message: error.message });
     }
@@ -39,7 +39,7 @@ exports.deleteUser = async (req, res, next) => {
         const { id } = req.params;
         const admin_from_token = req.user.id;
         const result = await userService.deleteUser(id, admin_from_token);
-        res.json(result);
+        res.json({result});
     } catch (error) {
         res.status(400).json({ message: error.message });
     }
@@ -49,7 +49,7 @@ exports.getUserById = async (req, res, next) => {
     try {
         const { id } = req.params;
         const users = await userService.getAllUsersByRolId(id);
-        res.json(users);
+        res.json({users});
     } catch (error) {
         res.status(400).json({ message: error.message });
     }

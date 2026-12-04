@@ -9,8 +9,8 @@ const errorHandler = require('../middlewares/error.middlewares');
 router.post('/proyectos', authMiddleware, checkRole([ROLES.ADMIN]), proyectController.createProyect);
 router.get('/proyectos', authMiddleware, proyectController.getAllProyects);
 router.get('/proyectos/:id', authMiddleware, proyectController.getProyectById);
-router.put('/proyectos/:id', authMiddleware, checkRole([ROLES.ADMIN]), proyectController.updateProyect);
-router.delete('/proyectos/:id', authMiddleware, checkRole([ROLES.ADMIN]), proyectController.deleteProyect);
+router.put('/proyectos/update/:id', authMiddleware, checkRole([ROLES.ADMIN]), proyectController.updateProyect);
+router.delete('/proyectos/delete/:id', authMiddleware, checkRole([ROLES.ADMIN]), proyectController.deleteProyect);
 
 //Añade o eliminar usuarios dentro de los proyectos 
 router.post('/proyectos/:id/usuarios', authMiddleware, checkRole([ROLES.ADMIN]), proyectController.assignUser);
